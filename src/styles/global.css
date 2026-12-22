@@ -179,8 +179,8 @@ blockquote a:hover {
 }
 
 .prose
-  a[href^='http']:not([href^='https://gusdantas.dev']):not(
-    [href^='http://gusdantas.dev']
+  a[href^='http']:not([href^='https://notes.gusdantas.dev']):not(
+    [href^='http://notes.gusdantas.dev']
   )::after {
   content: '↗';
   display: inline-block;

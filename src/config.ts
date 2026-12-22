@@ -1,6 +1,6 @@
 export const SITE = {
   title: "gusdantas' place",
-  website: 'https://www.gusdantas.dev',
+  website: 'https://notes.gusdantas.dev',
   description: 'The place where I share some of my ideas and thoughts',
   author: 'Gustavo Dantas <gusdantas15@gmail.com>',
 };
