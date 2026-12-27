@@ -2,8 +2,6 @@
   /* Ink and paper palette, shared with gusdantas.dev. */
   --paper: #f3f4ef;
   --blue: #2b4c9b;
-  /* Fill behind ink only, never text on paper. */
-  --accent: #f28c6b;
 
   --ink-900: #0b0b0b;
   --ink-700: #0b0b0b;
@@ -13,11 +11,10 @@
   --border: color-mix(in srgb, #0b0b0b 12%, var(--paper));
   --tag-bg: #86bbd8;
   --code-bg: #ffffff;
-  --codeblock-bg: #ffffff;
+  --codeblock-bg: color-mix(in srgb, #0b0b0b 4%, var(--paper));
 
   /* Fonts */
   --font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Spacing */
@@ -59,9 +56,9 @@ html {
 
 body {
   background: var(--paper);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.7;
   color: var(--ink-700);
 }
@@ -190,7 +187,7 @@ a:hover {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--tag-bg);
   color: var(--ink-900);
 }
 
@@ -247,7 +244,6 @@ blockquote a:hover {
   content: '↗';
   display: inline-block;
   margin-left: 0.2em;
-  font-family: var(--font-sans);
   font-size: 0.75em;
   transform: translateY(-0.05em);
 }
@@ -285,64 +281,63 @@ blockquote a:hover {
 }
 
 .prose code {
-  background: var(--code-bg);
+  background: var(--codeblock-bg);
   border-radius: 3px;
-  padding: 1px 5px;
+  padding: 1px 4px;
+  font-size: 0.82em;
   color: var(--ink-900);
 }
 
-.prose .astro-code,
-.prose [data-rehype-pretty-code-figure] code {
-  display: block;
-  padding: var(--sp-3) var(--sp-4);
-  font-size: 13px;
-  overflow-x: auto;
-  background-color: var(--codeblock-bg);
-  border: 1px solid var(--border);
-  border-radius: 3px;
+.prose [data-rehype-pretty-code-figure] {
+  position: relative;
   margin: var(--sp-2) 0;
-  white-space: pre-wrap;
-  text-wrap: nowrap;
 }
 
-/* <pre> is the scroll boundary for code blocks. rehype-pretty-code sets
-   `display: grid` on <code>, which sizes it to the longest line; without a
-   clipping ancestor that overflows the whole page (long lines spill out and
-   create horizontal scroll). Letting <pre> clip keeps long lines scrollable
-   inside the block instead. */
+/* <pre> is the scroll boundary: rehype-pretty-code sets `display: grid` on
+   <code>, which sizes it to the longest line and would overflow the page. */
 .prose pre {
   overflow-x: auto;
+  background: var(--codeblock-bg);
+  border-radius: 4px;
+}
+
+.prose pre code {
+  padding: var(--sp-4) 4.5rem var(--sp-4) var(--sp-4);
+  background: none;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* github-light's one orange token; the site has no orange. */
+.prose pre span[style*='#E36209'] {
+  color: var(--blue) !important;
 }
 
 .prose [data-rehype-pretty-code-title] {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--ink-500);
-  padding: var(--sp-2);
+  padding-bottom: var(--sp-1);
 }
 
-.prose code {
-  counter-reset: line;
+.copy {
+  position: absolute;
+  right: var(--sp-2);
+  bottom: var(--sp-2);
+  top: var(--sp-2);
+  height: fit-content;
+  border: 0;
+  background: var(--codeblock-bg);
+  padding: var(--sp-1) var(--sp-2);
+  font: 12px var(--font-mono);
+  color: var(--ink-500);
+  cursor: pointer;
 }
 
-.prose code > [data-line]::before {
-  counter-increment: line;
-  content: counter(line);
-  display: inline-block;
-  width: 1rem;
-  margin-right: 2rem;
-  text-align: right;
-  color: var(--ink-300);
-}
-
-.prose code[data-line-numbers-max-digits='2'] > [data-line]::before {
-  width: 2rem;
-}
-
-.prose code[data-line-numbers-max-digits='3'] > [data-line]::before {
-  width: 3rem;
+.copy:hover {
+  color: var(--ink-900);
 }
 
 .prose .table-wrapper {

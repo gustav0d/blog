@@ -1,7 +1,7 @@
 ---
 import Layout from '../layout/Layout.astro';
 import { getCollection, render } from 'astro:content';
-import dayjs from 'dayjs';
+import { SITE } from '../config';
 
 const til = await getCollection('til');
 const sortedTil = til.sort(
@@ -9,85 +9,62 @@ const sortedTil = til.sort(
 );
 
 const items = await Promise.all(
-  sortedTil.map(async (item) => {
-    const createdAt = dayjs(item.data.createdAt).format(
-      'YYYY/MM/DD ddd [-] hh:mm A',
-    );
-    const { Content } = await render(item);
-    return { item, createdAt, Content };
+  sortedTil.map(async ({ data, ...item }) => {
+    const { Content } = await render({ data, ...item });
+    const date = data.createdAt.toISOString().split('T')[0];
+    return { ...data, date, Content };
   }),
 );
 ---
 
-<Layout>
-  <div>
+<Layout head={{ title: `Today I learned | ${SITE.title}` }}>
+  <header>
     <h1>Today I learned</h1>
-    <p>Here show everything that I learned in some way during my day.</p>
-  </div>
-  <ul>
+    <p class='lead'>Short notes on things I picked up along the way.</p>
+  </header>
+  <div>
     {
-      items.map(({ item, createdAt, Content }, i) => {
-        return (
-          <li>
-            <p>{i + 1}.</p>
-            <div class='content'>
-              <a href={`#${item.data.slug}`}>
-                <p class='title' id={item.data.slug}>
-                  <span>{item.data.title}</span>
-                  <span>{createdAt}</span>
-                </p>
-              </a>
-              <section class='article'>
-                <Content />
-              </section>
-            </div>
-          </li>
-        );
-      })
+      items.map(({ slug, title, date, tags, Content }) => (
+        <article class='entry' id={slug}>
+          <h2>
+            <a href={`#${slug}`}>{title}</a>
+          </h2>
+          <p class='meta'>
+            <time datetime={date}>{date}</time>
+            {tags?.map((tag) => (
+              <span>#{tag}</span>
+            ))}
+          </p>
+          <div class='prose'>
+            <Content />
+          </div>
+        </article>
+      ))
     }
-  </ul>
+  </div>
 </Layout>
 
 <style>
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
+  .lead {
+    color: var(--ink-500);
   }
 
-  li {
-    display: flex;
-    gap: var(--sp-2);
-  }
-
-  li .content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-1);
-    width: 100%;
-  }
-
-  .title {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--sp-4);
-    color: var(--ink-900);
-  }
-
-  li:not(:first-child) {
+  .entry {
+    padding: var(--sp-8) 0;
     border-top: 1px solid var(--border);
-    padding-top: var(--sp-2);
   }
 
-  section.article :global(li) {
-    list-style-type: initial;
-    margin-left: var(--sp-4);
+  h2 {
+    font-weight: 400;
   }
 
-  section.article :global(pre) {
-    overflow-x: auto;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    text-align: left;
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin: var(--sp-1) 0 var(--sp-4);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-500);
   }
 </style>

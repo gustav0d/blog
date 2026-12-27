@@ -20,11 +20,7 @@ const svgBufferToPngBuffer = (svg: string) => {
 
 export const GET: APIRoute = async () => {
   const svg = await satori(
-    og({
-      data: { title: "welcome to gustav0d's digital garden!" },
-      date: false,
-      tags: false,
-    }),
+    og({ title: "welcome to gustav0d's digital garden!" }),
     options,
   );
   const png = svgBufferToPngBuffer(svg);
