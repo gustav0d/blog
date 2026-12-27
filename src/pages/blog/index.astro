@@ -2,15 +2,61 @@
 import { getCollection } from 'astro:content';
 
 import Layout from '../../layout/Layout.astro';
-import GoBackButton from '../../components/GoBackButton.astro';
 import Posts from '../../components/Posts.astro';
 
 const posts = await getCollection('blog', ({ data }) => !data.hidden);
+const featuredPosts = posts.filter((post) => post.data.isFeatured);
 ---
 
 <Layout>
-  <GoBackButton />
-  <Posts posts={posts}>
-    <h1>Posts.</h1>
-  </Posts>
+  <div class='blog'>
+    <div class='featured'>
+      <Posts posts={featuredPosts}>
+        <h2>Featured posts</h2>
+      </Posts>
+    </div>
+    <Posts posts={posts}>
+      <h2>All posts</h2>
+    </Posts>
+  </div>
 </Layout>
+
+<style>
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-500);
+  }
+
+  .blog {
+    display: grid;
+    gap: var(--sp-8);
+  }
+
+  .featured {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--sp-4);
+  }
+
+  @media (min-width: 1100px) {
+    :global(main),
+    :global(footer) {
+      max-width: 68rem;
+    }
+
+    .blog {
+      flex: 1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3.5rem;
+    }
+
+    .featured {
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+      padding: 0 3.5rem 0 0;
+    }
+  }
+</style>

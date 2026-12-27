@@ -2,7 +2,6 @@
 import dayjs from 'dayjs';
 import path from 'node:path';
 import Layout from '../layout/Layout.astro';
-import GoBackButton from '../components/GoBackButton.astro';
 import simpleGit, { type DefaultLogFields, type ListLogLine } from 'simple-git';
 
 type GitLogCommit = DefaultLogFields & ListLogLine;
@@ -32,7 +31,6 @@ const { lastCommit } = Astro.props;
 ---
 
 <Layout>
-  <GoBackButton />
   <section>
     <h1>Now</h1>
     <p>Last update: {dayjs(lastCommit?.date).format('YYYY-MM-DD HH:mm')}</p>

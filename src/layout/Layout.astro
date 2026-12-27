@@ -3,6 +3,7 @@ import '@fontsource/instrument-sans/400.css';
 import '@fontsource/instrument-sans/400-italic.css';
 import '@fontsource/instrument-sans/500.css';
 import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/400-italic.css';
 import '@fontsource/spectral/600.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
@@ -33,6 +34,19 @@ const ogURL = new URL(ogImage, Astro.url.origin).href;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 const rssFeedURL = new URL('rss.xml', Astro.site).href;
+
+const nav = [
+  { href: '/', title: 'about' },
+  { href: '/blog', title: 'blog' },
+  { href: '/til', title: 'til' },
+  { href: '/lists', title: 'lists' },
+  { href: '/now', title: 'now' },
+];
+const { pathname } = Astro.url;
+const isCurrent = (href: string) =>
+  href === '/'
+    ? pathname === '/'
+    : pathname === href || pathname.startsWith(`${href}/`);
 ---
 
 <!doctype html>
@@ -77,10 +91,27 @@ const rssFeedURL = new URL('rss.xml', Astro.site).href;
   </head>
   <body>
     <div class='wrap'>
-      <main>
-        <slot />
-      </main>
-      <Footer />
+      <nav class='side' aria-label='Main'>
+        <ul>
+          {
+            nav.map(({ href, title }) => (
+              <li>
+                <a
+                  href={href}
+                  aria-current={isCurrent(href) ? 'page' : undefined}>
+                  {title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class='column'>
+        <main>
+          <slot />
+        </main>
+        <Footer />
+      </div>
     </div>
   </body>
 </html>
