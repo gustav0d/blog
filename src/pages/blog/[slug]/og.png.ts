@@ -8,7 +8,7 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import type { SatoriOptions } from 'satori';
 
-import { post } from './_post';
+import { og } from '../../../components/og';
 import { ogFonts } from '../../../lib/og-fonts';
 
 export const getStaticPaths = (async () => {
@@ -38,7 +38,7 @@ const svgBufferToPngBuffer = (svg: string) => {
 };
 
 export const GET = async ({ props }: APIContext<Props>) => {
-  const svg = await satori(post(props), options);
+  const svg = await satori(og(props.data), options);
   const png = svgBufferToPngBuffer(svg);
 
   return new Response(new Uint8Array(png), {

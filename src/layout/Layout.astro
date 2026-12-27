@@ -1,9 +1,7 @@
 ---
-import '@fontsource/instrument-sans/400.css';
-import '@fontsource/instrument-sans/400-italic.css';
-import '@fontsource/instrument-sans/500.css';
 import '@fontsource/spectral/400.css';
 import '@fontsource/spectral/400-italic.css';
+import '@fontsource/spectral/500.css';
 import '@fontsource/spectral/600.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
@@ -88,6 +86,33 @@ const isCurrent = (href: string) =>
     <!-- <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script> -->
 
     <ClientRouter />
+    <script>
+      // page-load also fires after each ClientRouter navigation
+      document.addEventListener('astro:page-load', () => {
+        for (const figure of document.querySelectorAll(
+          '[data-rehype-pretty-code-figure]:has(pre)',
+        )) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'copy';
+          button.textContent = '[copy]';
+          button.setAttribute('aria-live', 'polite');
+          button.onclick = async () => {
+            const lines = figure.querySelectorAll('[data-line]');
+            const text = [...lines].map((line) => line.textContent).join('\n');
+            try {
+              await navigator.clipboard.writeText(text);
+              button.textContent = '[copied]';
+            } catch (err) {
+              console.error(err);
+              button.textContent = '[failed]';
+            }
+            setTimeout(() => (button.textContent = '[copy]'), 1500);
+          };
+          figure.append(button);
+        }
+      });
+    </script>
   </head>
   <body>
     <div class='wrap'>

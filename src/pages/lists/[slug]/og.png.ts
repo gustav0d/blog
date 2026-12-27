@@ -18,11 +18,7 @@ export const getStaticPaths = (async () => {
     params: {
       slug: list.id,
     },
-    props: {
-      ...list,
-      date: false,
-      tags: false,
-    },
+    props: list,
   }));
 }) satisfies GetStaticPaths;
 
@@ -42,7 +38,7 @@ const svgBufferToPngBuffer = (svg: string) => {
 };
 
 export const GET = async ({ props }: APIContext<Props>) => {
-  const svg = await satori(og(props), options);
+  const svg = await satori(og({ title: props.data.title }), options);
   const png = svgBufferToPngBuffer(svg);
 
   return new Response(new Uint8Array(png), {
