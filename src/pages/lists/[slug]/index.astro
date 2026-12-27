@@ -3,7 +3,6 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 
 import Layout from '../../../layout/Layout.astro';
-import GoBackButton from '../../../components/GoBackButton.astro';
 import { SITE } from '../../../config';
 
 interface Props {
@@ -32,7 +31,6 @@ const { Content } = await render(post);
 <Layout
   ogImage={`/lists/${post.id}/og.png`}
   head={{ title: `${post.data.title} | ${SITE.title}` }}>
-  <GoBackButton />
   <section>
     <h1 class='title'>{post.data.title}</h1>
     <article class='prose'>

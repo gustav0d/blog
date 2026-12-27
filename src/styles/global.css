@@ -1,15 +1,19 @@
 :root {
-  --paper: #f9f9f8;
+  /* Ink and paper palette, shared with gusdantas.dev. */
+  --paper: #f3f4ef;
+  --blue: #2b4c9b;
+  /* Fill behind ink only, never text on paper. */
+  --accent: #f28c6b;
 
-  --ink-900: #0e0d0c;
-  --ink-700: #3a3836;
-  --ink-500: #7a7872;
-  --ink-300: #c0beba;
+  --ink-900: #0b0b0b;
+  --ink-700: #0b0b0b;
+  --ink-500: color-mix(in srgb, #0b0b0b 65%, var(--paper));
+  --ink-300: color-mix(in srgb, #0b0b0b 58%, var(--paper));
 
-  --border: rgba(14, 13, 12, 0.1);
-  --tag-bg: rgba(14, 13, 12, 0.07);
-  --code-bg: rgba(14, 13, 12, 0.06);
-  --codeblock-bg: #eeecea;
+  --border: color-mix(in srgb, #0b0b0b 12%, var(--paper));
+  --tag-bg: #86bbd8;
+  --code-bg: #ffffff;
+  --codeblock-bg: #ffffff;
 
   /* Fonts */
   --font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
@@ -27,13 +31,12 @@
 
   /* Widths */
   --measure: 34rem;
-  --shell: 44rem;
+  --shell: 38rem;
 }
 
 @media (min-width: 1024px) {
   :root {
     --measure: 38rem;
-    --shell: 48rem;
   }
 }
 
@@ -63,13 +66,41 @@ body {
   color: var(--ink-700);
 }
 
+/* Layout after shud.in: side nav, hairline, one left-aligned column. */
 .wrap {
-  max-width: var(--shell);
-  margin: 0 auto;
-  padding: 0 var(--sp-6);
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  column-gap: 3.5rem;
   min-height: 100%;
+  padding: 56px var(--sp-6) 0;
+}
+
+.side ul {
+  position: sticky;
+  top: 56px;
+  text-align: right;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.side a {
+  color: var(--ink-300);
+  text-decoration: none;
+}
+
+.side a:hover,
+.side a[aria-current] {
+  color: var(--ink-900);
+  background: none;
+}
+
+.column {
   display: flex;
   flex-direction: column;
+  border-left: 1px solid var(--border);
+  padding-left: 3.5rem;
+  min-width: 0;
 }
 
 main {
@@ -77,8 +108,33 @@ main {
   display: flex;
   flex-direction: column;
   gap: var(--sp-8);
-  padding: 40px 0;
+  max-width: var(--shell);
   position: relative;
+}
+
+footer {
+  max-width: var(--shell);
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    padding-top: var(--sp-6);
+  }
+
+  .side ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .column {
+    border-left: none;
+    padding: var(--sp-6) 0 0;
+  }
 }
 
 h1,
@@ -130,6 +186,11 @@ a {
 }
 
 a:hover {
+  color: var(--blue);
+}
+
+::selection {
+  background: var(--accent);
   color: var(--ink-900);
 }
 
@@ -139,13 +200,14 @@ blockquote a {
   text-decoration: underline;
   text-decoration-color: var(--ink-300);
   text-underline-offset: 2px;
-  text-decoration-thickness: 0.5px;
+  text-decoration-thickness: 1px;
 }
 
 p a:hover,
 li a:hover,
 blockquote a:hover {
-  text-decoration-color: var(--ink-700);
+  color: var(--blue);
+  text-decoration-color: var(--blue);
 }
 
 .heading-link {
@@ -215,7 +277,7 @@ blockquote a:hover {
 }
 
 .prose blockquote {
-  border-left: 1.5px solid var(--ink-700);
+  border-left: 2px solid var(--blue);
   padding-left: var(--sp-4);
   margin: var(--sp-2) 0;
   font-style: italic;
@@ -236,7 +298,7 @@ blockquote a:hover {
   font-size: 13px;
   overflow-x: auto;
   background-color: var(--codeblock-bg);
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 3px;
   margin: var(--sp-2) 0;
   white-space: pre-wrap;
@@ -288,12 +350,12 @@ blockquote a:hover {
 }
 
 .prose table {
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
   border-collapse: collapse;
 }
 
 .prose table tr {
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
 }
 
 .prose table tr:last-child {

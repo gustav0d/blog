@@ -1,29 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
-
 import Layout from '../layout/Layout.astro';
 import Link from '../components/Link.astro';
 import { GITHUB_PROFILE_URL, GITHUB_REPO_URL, TWITTER_URL } from '../config';
 
-const HOME_POSTS_LIMIT = 5;
-
-const posts = await getCollection('blog', ({ data }) => !data.hidden);
-const postsSorted = posts.sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-);
-const latestPosts = postsSorted.slice(0, HOME_POSTS_LIMIT);
-const featuredPosts = postsSorted.filter((post) => post.data.isFeatured);
-const hasMorePosts = posts.length > HOME_POSTS_LIMIT;
-
 const year = new Date().getFullYear() - 2004;
-
-const links = [
-  { href: '/now', title: '/now' },
-  { href: '/blog', title: '/blog' },
-  { href: '/til', title: '/til' },
-  { href: '/lists', title: '/lists' },
-  { href: '/tags', title: '/tags' },
-];
 ---
 
 <Layout>
@@ -49,59 +29,6 @@ const links = [
       You can also see <Link href='/contact'>all my links</Link>.
     </p>
   </section>
-
-  <section class='quick-links'>
-    <ul>
-      {
-        links.map((link) => (
-          <li>
-            <Link href={link.href}>{link.title}</Link>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class='columns'>
-    <div class='column'>
-      <h2 class='column-heading'>Latest posts</h2>
-      <div class='feed-list'>
-        {
-          latestPosts.map((post) => (
-            <a class='feed-row' href={`/blog/${post.data.slug}`}>
-              <span class='feed-date'>
-                {post.data.pubDate.toISOString().split('T')[0]}
-              </span>
-              <span class='feed-title'>{post.data.title}</span>
-            </a>
-          ))
-        }
-      </div>
-      {
-        hasMorePosts && (
-          <a class='see-all' href='/blog'>
-            see all posts →
-          </a>
-        )
-      }
-    </div>
-
-    <div class='column'>
-      <h2 class='column-heading'>Featured posts</h2>
-      <div class='feed-list'>
-        {
-          featuredPosts.map((post) => (
-            <a class='feed-row' href={`/blog/${post.data.slug}`}>
-              <span class='feed-date'>
-                {post.data.pubDate.toISOString().split('T')[0]}
-              </span>
-              <span class='feed-title'>{post.data.title}</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
 </Layout>
 
 <style>
@@ -109,92 +36,11 @@ const links = [
     display: flex;
     flex-direction: column;
     gap: var(--sp-4);
-    margin-bottom: var(--sp-4);
   }
 
-  .quick-links ul {
-    display: flex;
-    gap: var(--sp-4);
-    margin-bottom: var(--sp-6);
-  }
-
-  .quick-links ul li {
-    list-style-type: none;
-  }
-
-  .columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--sp-6);
-  }
-
-  .column-heading {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-500);
-    margin: 0 0 var(--sp-3);
-  }
-
-  .feed-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .feed-row {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    align-items: baseline;
-    gap: var(--sp-3);
-    padding: var(--sp-2) 0;
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  .feed-date {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-500);
-    white-space: nowrap;
-  }
-
-  .feed-title {
+  h1 {
     font-family: var(--font-sans);
-    font-size: 15px;
-    color: var(--ink-700);
-  }
-
-  .see-all {
-    display: inline-block;
-    margin-top: var(--sp-3);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-500);
-  }
-
-  .see-all:hover {
-    color: var(--ink-900);
-  }
-
-  .feed-row:hover .feed-title {
-    color: var(--ink-900);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 0.5px;
-  }
-
-  @media screen and (max-width: 640px) {
-    .columns {
-      grid-template-columns: 1fr;
-      gap: var(--sp-6);
-    }
-  }
-
-  @media screen and (max-width: 425px) {
-    .feed-row {
-      grid-template-columns: 1fr;
-      gap: var(--sp-1);
-    }
+    font-size: 16px;
+    font-weight: 600;
   }
 </style>

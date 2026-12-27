@@ -5,7 +5,6 @@ import type { GetStaticPathsResult } from 'astro';
 
 import Layout from '../../layout/Layout.astro';
 import Posts from '../../components/Posts.astro';
-import GoBackButton from '../../components/GoBackButton.astro';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
@@ -45,7 +44,6 @@ const { posts } = Astro.props;
 ---
 
 <Layout>
-  <GoBackButton />
   <section class='tag-container'>
     <h1>{tag}</h1>
     <Posts posts={posts} />
