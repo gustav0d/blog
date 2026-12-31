@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+import { withBase } from '../config';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
@@ -28,7 +29,7 @@ const cards = await Promise.all(
         const date = post.data.pubDate.toISOString().split('T')[0];
 
         return (
-          <a class='row' href={`/blog/${post.data.slug}`}>
+          <a class='row' href={withBase(`/${post.data.slug}`)}>
             <p class='title'>{post.data.title}</p>
             <p class='meta'>
               {date}

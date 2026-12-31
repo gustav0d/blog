@@ -35,7 +35,7 @@ tags:
 - Protocols: TCP/UDP/HTTP/GRPc/FTP, etc
 - Idempotency
 - Ledger
-  - [what is a ledger?](/blog/what-is-a-ledger)
+  - what is a ledger?
 - Serverless e Stateless
 - Caching
 - Multi AZ

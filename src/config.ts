@@ -1,6 +1,13 @@
+/** Path the blog is served under. */
+export const BASE = '/blog';
+
+/** Astro's `base` does not rewrite hand-written links, so they go through here. */
+export const withBase = (path: `/${string}`) =>
+  path === '/' ? BASE : `${BASE}${path}`;
+
 export const SITE = {
   title: "gusdantas' place",
-  website: 'https://notes.gusdantas.dev',
+  website: 'https://gusdantas.dev',
   description: 'The place where I share some of my ideas and thoughts',
   author: 'Gustavo Dantas <gusdantas15@gmail.com>',
 };

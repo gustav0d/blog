@@ -5,9 +5,9 @@ import dayjs from 'dayjs';
 import simpleGit, { type DefaultLogFields, type ListLogLine } from 'simple-git';
 import path from 'path';
 
-import Link from '../../../components/Link.astro';
-import Layout from '../../../layout/Layout.astro';
-import { GITHUB_REPO_URL, SITE } from '../../../config';
+import Link from '../../components/Link.astro';
+import Layout from '../../layout/Layout.astro';
+import { GITHUB_REPO_URL, SITE, withBase } from '../../config';
 
 type GitLogCommit = DefaultLogFields & ListLogLine;
 interface Props {
@@ -119,7 +119,7 @@ const linkedNotes = allPosts
 ---
 
 <Layout
-  ogImage={`/blog/${post.data.slug}/og.png`}
+  ogImage={withBase(`/${post.data.slug}/og.png`)}
   head={{ title: `${post.data.title} | ${SITE.title}` }}
   customLang={post.data.tags?.includes('pt-br') ? 'pt-BR' : 'en'}>
   <article class='note'>
@@ -161,11 +161,16 @@ const linkedNotes = allPosts
       {
         tags.length > 0 && (
           <div class='tags'>
-            {tags.map((tag) => (
-              <Link href={`/tag/${tag}`}>
+            {tags.map((tag) =>
+              // hidden posts get no tag pages, so there is nothing to link to
+              post.data.hidden ? (
                 <span class='tag'>#{tag}</span>
-              </Link>
-            ))}
+              ) : (
+                <Link href={withBase(`/tag/${tag}`)}>
+                  <span class='tag'>#{tag}</span>
+                </Link>
+              ),
+            )}
           </div>
         )
       }
@@ -205,7 +210,7 @@ const linkedNotes = allPosts
             <ul class='linked-list'>
               {linkedNotes.map((note) => (
                 <li class='linked-item'>
-                  <Link href={`/blog/${note.data.slug}`}>
+                  <Link href={withBase(`/${note.data.slug}`)}>
                     #{note.data.slug}
                   </Link>
                   <span class='linked-date'>
