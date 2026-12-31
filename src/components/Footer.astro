@@ -1,12 +1,12 @@
 ---
-import { GITHUB_REPO_URL } from '../config';
+import { GITHUB_REPO_URL, withBase } from '../config';
 import Link from './Link.astro';
 
 const navLinks = [
-  { title: 'All my links', href: '/contact', isExternal: false },
-  { title: 'Tags', href: '/tags', isExternal: false },
+  { title: 'All my links', href: withBase('/contact'), isExternal: false },
+  { title: 'Tags', href: withBase('/tags'), isExternal: false },
   { title: 'GitHub', href: GITHUB_REPO_URL, isExternal: true },
-  { title: 'RSS', href: '/rss.xml', isExternal: false },
+  { title: 'RSS', href: withBase('/rss.xml'), isExternal: false },
 ];
 ---
 

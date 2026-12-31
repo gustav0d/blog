@@ -16,6 +16,7 @@ const tags = posts.reduce<{ [tag: string]: number }>((acc, post) => {
   });
   return acc;
 }, {});
+import { withBase } from '../config';
 ---
 
 <Layout>
@@ -25,7 +26,7 @@ const tags = posts.reduce<{ [tag: string]: number }>((acc, post) => {
       {
         Object.entries(tags).map(([tag, count]) => (
           <li>
-            <Link href={`/tag/${tag}`}>{tag}</Link>({count})
+            <Link href={withBase(`/tag/${tag}`)}>{tag}</Link>({count})
           </li>
         ))
       }

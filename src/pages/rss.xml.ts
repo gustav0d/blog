@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import sanitizeHtml from 'sanitize-html';
 import MarkdownIt from 'markdown-it';
 
-import { SITE } from '../config';
+import { BASE, SITE, withBase } from '../config';
 
 const parser = new MarkdownIt();
 
@@ -17,7 +17,7 @@ export async function GET() {
         new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
     )
     .map(({ data, body }) => ({
-      link: `/blog/${data.slug}`,
+      link: withBase(`/${data.slug}`),
       title: data.title,
       description: data.description,
       pubDate: data.pubDate,
@@ -55,8 +55,8 @@ export async function GET() {
   return rss({
     title: SITE.title,
     description: SITE.description,
-    site: SITE.website,
+    site: new URL(BASE, SITE.website).href,
     items,
-    stylesheet: '/rss.xsl',
+    stylesheet: withBase('/rss.xsl'),
   });
 }

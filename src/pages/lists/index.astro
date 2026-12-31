@@ -5,6 +5,7 @@ import Layout from '../../layout/Layout.astro';
 import Link from '../../components/Link.astro';
 
 const lists = await getCollection('lists');
+import { withBase } from '../../config';
 ---
 
 <Layout>
@@ -14,7 +15,7 @@ const lists = await getCollection('lists');
       {
         lists.map((post) => (
           <li>
-            <Link href={`/lists/${post.id}`}>
+            <Link href={withBase(`/lists/${post.id}`)}>
               <p class='post-title'>{post.data.title}</p>
             </Link>
           </li>

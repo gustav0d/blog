@@ -8,8 +8,8 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import type { SatoriOptions } from 'satori';
 
-import { og } from '../../../components/og';
-import { ogFonts } from '../../../lib/og-fonts';
+import { og } from '../../components/og';
+import { ogFonts } from '../../lib/og-fonts';
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection('blog');

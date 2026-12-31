@@ -1,45 +1,62 @@
 ---
-import Layout from '../layout/Layout.astro';
-import Link from '../components/Link.astro';
-import { GITHUB_PROFILE_URL, GITHUB_REPO_URL, TWITTER_URL } from '../config';
+import { getCollection } from 'astro:content';
 
-const year = new Date().getFullYear() - 2004;
+import Layout from '../layout/Layout.astro';
+import Posts from '../components/Posts.astro';
+
+const posts = await getCollection('blog', ({ data }) => !data.hidden);
+const featuredPosts = posts.filter((post) => post.data.isFeatured);
 ---
 
 <Layout>
-  <h1>Dantas' blog</h1>
-  <section class='intro'>
-    <p>
-      I'm a {year} year old software engineer from Brazil, with interests in software
-      architecture, distributed systems, running, literature and philosophy. Reach
-      me on {' '}
-      <Link href={TWITTER_URL} isExternal>X/Twitter</Link> or via {' '}
-      <Link href='mailto:gusdantas15@gmail.com'>email</Link>.
-    </p>
-    <p>
-      If you want to see what I'm doing right now, you can check out my <Link
-        href='/now'>/now</Link
-      > page.{' '}
-      On my <Link href={GITHUB_PROFILE_URL}>GitHub profile</Link> you can find all
-      the repositories that I'm working on, and on my <Link
-        href={GITHUB_REPO_URL}>blog repository</Link
-      > you can find the source code of this blog.
-    </p>
-    <p>
-      You can also see <Link href='/contact'>all my links</Link>.
-    </p>
-  </section>
+  <div class='blog'>
+    <div class='featured'>
+      <Posts posts={featuredPosts}>
+        <h2>Featured posts</h2>
+      </Posts>
+    </div>
+    <Posts posts={posts}>
+      <h2>All posts</h2>
+    </Posts>
+  </div>
 </Layout>
 
 <style>
-  .intro {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-4);
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-500);
   }
 
-  h1 {
-    font-size: 16px;
-    font-weight: 600;
+  .blog {
+    display: grid;
+    gap: var(--sp-8);
+  }
+
+  .featured {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--sp-4);
+  }
+
+  @media (min-width: 1100px) {
+    :global(main),
+    :global(footer) {
+      max-width: 68rem;
+    }
+
+    .blog {
+      flex: 1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3.5rem;
+    }
+
+    .featured {
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+      padding: 0 3.5rem 0 0;
+    }
   }
 </style>

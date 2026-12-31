@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 
-import Layout from '../../layout/Layout.astro';
-import Link from '../../components/Link.astro';
+import Layout from '../layout/Layout.astro';
+import Link from '../components/Link.astro';
 
 const hiddenPosts = await getCollection('blog', ({ data }) => data.hidden);
+import { withBase } from '../config';
 ---
 
 <Layout>
@@ -16,7 +17,7 @@ const hiddenPosts = await getCollection('blog', ({ data }) => data.hidden);
       {
         hiddenPosts.map((post) => (
           <li>
-            <Link href={`/blog/${post.data.slug}`}>
+            <Link href={withBase(`/${post.data.slug}`)}>
               <p class='post-title'>{post.data.title}</p>
             </Link>
           </li>

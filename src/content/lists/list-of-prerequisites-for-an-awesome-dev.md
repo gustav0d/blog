@@ -29,7 +29,7 @@ For now this is just a Computer Science roadmap, with time I'll add useful conte
 - Computer architecture II
 - Computer network
 - Software engineering
-  - [how to be an awesome software engineer](/lists/list-of-topics-to-learn-for-swe)
+  - [how to be an awesome software engineer](/blog/lists/list-of-topics-to-learn-for-swe)
 - Operating system
 - Math optimization
 - Fundamentals for graphic computing
