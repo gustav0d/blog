@@ -39,8 +39,6 @@ const section = Astro.url.pathname.slice(BASE.length).split('/')[1];
 const current = sections.find((name) => name === section) ?? 'blog';
 
 const nav = [
-  // the main site, outside the blog's base path
-  { href: '/', title: 'about' },
   { href: withBase('/'), title: 'blog' },
   ...sections.map((name) => ({ href: withBase(`/${name}`), title: name })),
 ];

@@ -22,6 +22,10 @@ export const linkToMyRepo = (repo: string) => `${GITHUB_PROFILE_URL}/${repo}`;
 
 export const links = [
   {
+    name: 'Portfolio',
+    href: SITE.website,
+  },
+  {
     name: 'GitHub',
     href: GITHUB_PROFILE_URL,
   },
